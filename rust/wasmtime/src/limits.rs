@@ -28,7 +28,7 @@
 //! access — host futures may be dropped at any point, e.g. on task
 //! cancellation.
 //!
-//! The primitive itself is [`mea::semaphore`] rather than a hand-written
+//! The primitive itself is [`asyncband::semaphore`] rather than a hand-written
 //! queue: the hard-to-test parts — waking a parked waiter without holding
 //! the lock the waker may re-enter, deciding after a release whether the
 //! *front* waiter fits, unwinding a cancelled waiter out of the queue —
@@ -36,7 +36,7 @@
 
 use std::sync::Arc;
 
-use mea::semaphore::Semaphore;
+use asyncband::semaphore::Semaphore;
 use wasmtime::component::{Accessor, AsAccessor as _};
 
 use crate::WasiWebcrypto;
@@ -56,7 +56,7 @@ pub(crate) type BufferPool = Semaphore;
 /// The guard travels with the operation's buffers: held across the input
 /// drain and moved into the output stream's producer where one exists, so
 /// capacity frees only when the retained bytes actually do.
-pub(crate) type Reservation = mea::semaphore::OwnedSemaphorePermit;
+pub(crate) type Reservation = asyncband::semaphore::OwnedSemaphorePermit;
 
 /// A pool holding at most `total` bytes across all admitted operations.
 pub(crate) fn pool(total: u64) -> Arc<BufferPool> {

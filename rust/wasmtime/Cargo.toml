@@ -15,7 +15,7 @@ futures = "0.3"
 # waking a parked waiter outside the lock its waker may re-enter, deciding
 # after a release whether the front waiter fits, and unwinding a cancelled
 # waiter are the parts a hand-written queue here got wrong.
-mea = "0.6"
+asyncband = { version = "0.8", features = ["semaphore"] }
 # The cryptography itself, shared verbatim with the in-guest provider.
 polymorph-webcrypto-core = { path = "../core" }
 
